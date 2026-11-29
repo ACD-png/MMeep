@@ -1,19 +1,19 @@
-const express = require("express");
-const app = express();
 
+const express = require("express");
+const path = require("path");
+
+const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
-  res.send("MMeep backend is running!");
-});
+app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/status", (req, res) => {
   res.json({
     status: "online",
-    name: "KKeep"
+    name: "Mmeep"
   });
 });
 
 app.listen(PORT, () => {
-  console.log("KKeep server is running!");
+  console.log("Mmeep is running!");
 });
