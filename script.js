@@ -216,3 +216,87 @@ if (localStorage.getItem("mmeep-light") === "true") {
 }
 
 render();
+
+// MMEEP BROWSER
+
+let browserHistory = [];
+let browserPosition = -1;
+
+function browserGo(event) {
+  event.preventDefault();
+
+  const input =
+    document.getElementById("addressInput") ||
+    document.getElementById("browserAddress");
+
+  const searchEngine = document.getElementById("browserSearchEngine");
+  let value = input.value.trim();
+
+  if (!value) return;
+
+  let destination;
+
+  try {
+    if (/^https?:\/\//i.test(value)) {
+      destination = new URL(value);
+    } else if (/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/i.test(value)) {
+      destination = new URL("https://" + value);
+    } else {
+      const engine = searchEngine.value;
+      destination = new URL(engine + encodeURIComponent(value));
+    }
+  } catch {
+    document.getElementById("browserStatus").textContent =
+      "That address is not valid.";
+    return;
+  }
+
+  if (!["http:", "https:"].includes(destination.protocol)) return;
+
+  browserHistory = browserHistory.slice(0, browserPosition + 1);
+  browserHistory.push(destination.href);
+  browserPosition++;
+
+  loadBrowserPage(destination.href);
+}
+
+function loadBrowserPage(url) {
+  const frame = document.getElementById("browserFrame");
+  const address = document.getElementById("browserAddress");
+  const status = document.getElementById("browserStatus");
+
+  address.value = url;
+  status.textContent = "Loading: " + url;
+
+  document.getElementById("addressInput").value = url;
+
+  showPage("browser");
+  frame.src = url;
+}
+
+function browserBack() {
+  if (browserPosition <= 0) return;
+
+  browserPosition--;
+  loadBrowserPage(browserHistory[browserPosition]);
+}
+
+function browserForward() {
+  if (browserPosition >= browserHistory.length - 1) return;
+
+  browserPosition++;
+  loadBrowserPage(browserHistory[browserPosition]);
+}
+
+function browserRefresh() {
+  const frame = document.getElementById("browserFrame");
+  if (frame.src) frame.src = frame.src;
+}
+
+function browserHome() {
+  document.getElementById("browserFrame").src = "about:blank";
+  document.getElementById("browserAddress").value = "";
+  document.getElementById("browserStatus").textContent = "Ready to browse";
+  showPage("home");
+}
+
