@@ -44,6 +44,7 @@
       </div>
 
       <section class="content-section">
+        
         <div class="section-heading">
           <div>
             <p class="eyebrow">YOUR SHORTCUTS</p>
@@ -54,6 +55,20 @@
       </section>
 
       <section class="content-section">
+       
+<section class="web-search">
+  <h2>Web Search</h2>
+  <form onsubmit="searchWeb(event)">
+    <select id="searchEngine">
+      <option value="https://www.google.com/search?q=">Google</option>
+      <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+      <option value="https://search.brave.com/search?q=">Brave</option>
+    </select>
+    <input id="webQuery" placeholder="Search the web..." required>
+    <button type="submit">Search</button>
+  </form>
+</section>
+
         <div class="section-heading">
           <div>
             <p class="eyebrow">PLAY SOMETHING</p>
