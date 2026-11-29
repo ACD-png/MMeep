@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
-  res.send("KKeep backend is running!");
+  res.send("MMeep backend is running!");
 });
 
 app.get("/api/status", (req, res) => {
