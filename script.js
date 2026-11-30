@@ -299,4 +299,5 @@ function browserHome() {
   document.getElementById("browserStatus").textContent = "Ready to browse";
   showPage("home");
 }
-
+npm install @mercuryworkshop/scramjet@2.0.0-alpha @mercuryworkshop/bare-mux @mercuryworkshop/epoxy-transport @mercuryworkshop/wisp-js express
+}
