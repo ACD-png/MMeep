@@ -1,4 +1,4 @@
-unction toggleFavorite(id) {
+function toggleFavorite(id) {
   if (favorites.includes(id)) {
     favorites = favorites.filter(item => item !== id);
   } else {
