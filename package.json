@@ -2,11 +2,16 @@
   "name": "MMeep",
   "version": "1.0.0",
   "description": "KKeep web project",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "@mercuryworkshop/bare-mux": "latest",
+    "@mercuryworkshop/epoxy-transport": "latest",
+    "@mercuryworkshop/scramjet": "2.0.0-alpha",
+    "@mercuryworkshop/wisp-js": "latest"
   }
 }
